@@ -1,0 +1,73 @@
+<div class="container mt-4">
+  <h1 class="text-center mb-4 text-danger fw-bold">{{ title() }}</h1>
+  <!-- Add Report -->
+  <div class="card shadow-lg mb-5 border-0">
+    <div class="card-body bg-light rounded-3">
+      <h5 class="card-title mb-4 text-secondary">Add Report</h5>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <input type="text" class="form-control form-control-lg" placeholder="Date"
+            [value]="date()" (input)="date.set($any($event.target).value)">
+        </div>
+        <div class="col-md-4">
+          <input type="text" class="form-control form-control-lg" placeholder="Barangay"
+            [value]="barangay()" (input)="barangay.set($any($event.target).value)">
+        </div>
+        <div class="col-md-4">
+          <input type="number" class="form-control form-control-lg" placeholder="Number of Families"
+            [value]="numberOfFamilies()" (input)="numberOfFamilies.set($any($event.target).value)">
+        </div>
+        <div class="col-md-4">
+          <input type="text" class="form-control form-control-lg" placeholder="Relief Item"
+            [value]="reliefItem()" (input)="reliefItem.set($any($event.target).value)">
+        </div>
+        <div class="col-md-4">
+          <input type="text" class="form-control form-control-lg" placeholder="Distributed By"
+            [value]="distributedBy()" (input)="distributedBy.set($any($event.target).value)">
+        </div>
+        <div class="col-12 text-end mt-3">
+          <button class="btn btn-danger btn-lg px-4 shadow" (click)="add()">
+            <i class="bi bi-plus-circle me-2"></i>Add
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Incident List Area -->
+  <div *ngFor="let relief of relief_distribution" class="card mb-4 shadow border-0">
+    <div class="card-body bg-white rounded-3">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-3">
+          <input class="form-control" [value]="relief.date"
+            (input)="relief.date = $any($event.target).value">
+        </div>
+        <div class="col-md-3">
+          <input class="form-control" [value]="relief.barangay"
+            (input)="relief.barangay = $any($event.target).value">
+        </div>
+        <div class="col-md-2">
+          <input class="form-control" [value]="relief.numberOfFamilies"
+            (input)="relief.numberOfFamilies = $any($event.target).value">
+        </div>
+        <div class="col-md-2">
+          <input class="form-control" [value]="relief.reliefItem"
+            (input)="relief.reliefItem = $any($event.target).value">
+        </div>
+        <div class="col-md-2">
+          <input class="form-control" [value]="relief.distributedBy"
+            (input)="relief.distributedBy = $any($event.target).value">
+        </div>
+        <div class="col-12 mt-3 d-flex gap-2 justify-content-end">
+          <button class="btn btn-success px-3"
+            (click)="update(relief.id, relief.date, relief.barangay, relief.numberOfFamilies, relief.reliefItem, relief.distributedBy)">
+            <i class="bi bi-arrow-repeat me-1"></i>Update
+          </button>
+          <button class="btn btn-danger px-3"
+            (click)="delete(relief.id)">
+            <i class="bi bi-trash me-1"></i>Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<div class="container mt-4">
+  <h1 class="text-center mb-4 text-success fw-bold">{{ title() }}</h1>
+  <!-- Add Evac Area -->
+  <div class="card shadow-lg mb-5 border-0">
+    <div class="card-body bg-light rounded-3">
+      <h5 class="card-title mb-4 text-secondary">Add Evac</h5>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <input type="text" class="form-control form-control-lg" placeholder="Name of the Center"
+            [value]="centerName()" (input)="centerName.set($any($event.target).value)">
+        </div>
+        <div class="col-md-4">
+          <input type="text" class="form-control form-control-lg" placeholder="Barangay"
+            [value]="barangay()" (input)="barangay.set($any($event.target).value)">
+        </div>
+        <div class="col-md-4">
+          <input type="number" class="form-control form-control-lg" placeholder="Capacity"
+            [value]="capacity()" (input)="capacity.set($any($event.target).value)">
+        </div>
+        <div class="col-md-4">
+          <input type="text" class="form-control form-control-lg" placeholder="Current Population"
+            [value]="currentP()" (input)="currentP.set($any($event.target).value)">
+        </div>
+        <div class="col-md-4">
+          <input type="text" class="form-control form-control-lg" placeholder="Status"
+            [value]="status()" (input)="status.set($any($event.target).value)">
+        </div>
+        <div class="col-12 text-end mt-3">
+          <button class="btn btn-success btn-lg px-4 shadow" (click)="add()">
+            <i class="bi bi-plus-circle me-2"></i>Add
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Evac List Area -->
+  <div *ngFor="let evac of evacuation_centers" class="card mb-4 shadow border-0">
+    <div class="card-body bg-white rounded-3">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-3">
+          <input class="form-control" [value]="evac.centerName"
+            (input)="evac.centerName = $any($event.target).value">
+        </div>
+        <div class="col-md-3">
+          <input class="form-control" [value]="evac.barangay"
+            (input)="evac.barangay = $any($event.target).value">
+        </div>
+        <div class="col-md-2">
+          <input class="form-control" [value]="evac.capacity"
+            (input)="evac.capacity = $any($event.target).value">
+        </div>
+        <div class="col-md-2">
+          <input class="form-control" [value]="evac.currentP"
+            (input)="evac.currentP = $any($event.target).value">
+        </div>
+        <div class="col-md-2">
+          <input class="form-control" [value]="evac.status"
+            (input)="evac.status = $any($event.target).value">
+        </div>
+        <div class="col-12 mt-3 d-flex gap-2 justify-content-end">
+          <button class="btn btn-success px-3"
+            (click)="update(evac.id, evac.centerName, evac.barangay, evac.capacity, evac.currentP, evac.status)">
+            <i class="bi bi-arrow-repeat me-1"></i>Update
+          </button>
+          <button class="btn btn-danger px-3"
+            (click)="delete(evac.id)">
+            <i class="bi bi-trash me-1"></i>Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
